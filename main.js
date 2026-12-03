@@ -20,8 +20,8 @@ console.log(typeof undefined);
 console.log(typeof age);
 console.log(typeof null); // null은 원시값, 초기 버그
 console.log(typeof 10n); // bigint
-console.log(typeof [1, 2, 3]); // bigint
-console.log(typeof { a: 1 }); // bigint
+console.log(typeof [1, 2, 3]); // object
+console.log(typeof { a: 1 }); // object
 
 let course = '수영 기초';
 const week = 3;
