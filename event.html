@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>이벤트 실습</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 20px;
+            }
+
+            :is(textarea, input) {
+                border: 1px solid #ddd;
+                border-radius: 5px;
+                box-sizing: border-box;
+            }
+
+            :is(textarea, input):focus {
+                border-color: #ddd;
+                outline: none;
+            }
+
+            .d-flex {
+                display: flex;
+                align-items: center;
+            }
+
+            #like {
+                border: none;
+                background: #fff;
+                font-size: 30px;
+            }
+
+            #like:hover {
+                cursor: pointer;
+            }
+
+            #count {
+                font-size: 20px;
+                font-weight: bold;
+            }
+
+            p:has(#memo) {
+                position: relative;
+            }
+
+            textarea#memo {
+                width: 100%;
+                height: 80px;
+                line-height: 1.2;
+                resize: none;
+                padding: 10px;
+                font-size: 15px;
+                letter-spacing: -0.01em;
+                box-sizing: border-box;
+                overflow: hidden;
+                overflow-y: auto;
+                color: #333;
+            }
+
+            textarea#memo + span {
+                position: absolute;
+                bottom: 10px;
+                right: 8px;
+                font-size: 13px;
+                color: #666;
+            }
+
+            form#signup {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+            }
+
+            form#signup input {
+                height: 30px;
+                line-height: 28px;
+                letter-spacing: -0.01em;
+                font-size: 13px;
+                padding: 0 8px;
+                color: #333;
+            }
+
+            form#signup input::placeholder {
+                color: #999;
+                letter-spacing: -0.01em;
+            }
+
+            form#signup button {
+                padding: 0 20px;
+                line-height: 30px;
+                border-radius: 5px;
+                background: #53a2c7;
+                border: none;
+                color: #fff;
+                transition: all 0.28s;
+            }
+
+            form#signup button:hover {
+                filter: brightness(1.2);
+                cursor: pointer;
+            }
+
+            #msg {
+                position: absolute;
+                width: auto;
+                height: 45px;
+                line-height: 45px;
+                top: 150px;
+                left: 50%;
+                transform: translateX(-50%);
+                padding: 0 20px;
+                border-radius: 45px;
+                background: rgb(159, 160, 255, 0.9);
+                color: #fff;
+                box-sizing: border-box;
+                font-size: 15px;
+                letter-spacing: -0.01em;
+                transition: all 0.28s;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.3s ease;
+            }
+        </style>
+        <script src="event.js" defer></script>
+    </head>
+    <body>
+        <div class="d-flex">
+            <button id="like" type="button">❤️</button><span id="count">0</span>
+        </div>
+        <p>
+            <textarea id="memo" maxlength="50" rows="3"></textarea
+            ><span id="len">0/50</span>
+        </p>
+
+        <form id="signup">
+            <input type="text" name="nickname" required placeholder="닉네임" />
+            <button type="submit">가입</button>
+        </form>
+        <p id="msg"></p>
+    </body>
+</html>

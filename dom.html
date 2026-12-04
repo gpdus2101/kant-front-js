@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>DOM 실습</title>
+        <style>
+            .wrap {
+                padding: 30px;
+            }
+            #title {
+                font-size: 40px;
+                color: #333;
+                font-weight: 700;
+            }
+            .menu {
+                display: flex;
+                align-items: center;
+                gap: 30px;
+                margin: 10px 0 30px;
+            }
+            .menu .item.active {
+                color: #8bccb9;
+                font-weight: 700;
+            }
+        </style>
+        <script src="./dom.js" defer></script>
+    </head>
+    <body>
+        <div class="wrap">
+            <h1 id="title">DOM 연습</h1>
+            <ul class="menu">
+                <li class="item">홈</li>
+                <li class="item">소개</li>
+                <li class="item">연락처</li>
+            </ul>
+
+            <div id="box"></div>
+        </div>
+    </body>
+</html>
